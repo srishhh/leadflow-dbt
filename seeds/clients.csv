@@ -1,0 +1,5 @@
+client_id,client_name,industry,created_at,is_active
+a1000000-0000-4000-8000-000000000001,Northstar Finance,Finance,2026-01-10,true
+a1000000-0000-4000-8000-000000000002,GreenLeaf Energy,Energy,2026-02-15,true
+a1000000-0000-4000-8000-000000000003,UrbanNest Realty,Real Estate,2026-03-01,true
+a1000000-0000-4000-8000-000000000004,PixelCraft Digital,Technology,2026-04-20,false

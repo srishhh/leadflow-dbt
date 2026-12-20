@@ -1,0 +1,21 @@
+# Python virtual environment
+.venv/
+venv/
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
+
+# Local DuckDB databases
+*.duckdb
+*.duckdb.wal
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.pyc
+dbt_internal_packages/

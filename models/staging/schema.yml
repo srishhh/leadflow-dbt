@@ -1,0 +1,126 @@
+
+version: 2
+
+models:
+  - name: stg_clients
+    description: "Cleaned client records, with one row per client."
+    columns:
+      - name: client_id
+        description: "Unique identifier for each client."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_name
+        description: "Name of the client."
+        data_tests:
+          - not_null
+
+      - name: industry
+        description: "Industry of the client."
+
+      - name: created_at
+        description: "Date the client record was created."
+
+      - name: is_active
+        description: "Whether the client is currently active."
+
+  - name: stg_chats
+    description: "Cleaned chat records, with one row per chat."
+    columns:
+      - name: chat_id
+        description: "Unique identifier for each chat."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_id
+        description: "Identifier of the client associated with the chat."
+        data_tests:
+          - not_null
+
+      - name: visitor_id
+        description: "Identifier of the visitor."
+
+      - name: started_at
+        description: "Timestamp when the chat started."
+        data_tests:
+          - not_null
+
+      - name: ended_at
+        description: "Timestamp when the chat ended."
+
+      - name: status
+        description: "Final status of the chat."
+
+      - name: channel
+        description: "Channel through which the chat started."
+
+      - name: afr_enabled
+        description: "Whether Automated First Response was enabled."
+
+  - name: stg_messages
+    description: "Cleaned message records, with one row per message."
+    columns:
+      - name: message_id
+        description: "Unique identifier for each message."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: chat_id
+        description: "Identifier of the chat containing this message."
+        data_tests:
+          - not_null
+
+      - name: sender_type
+        description: "Type of message sender: visitor, agent or AFR."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['visitor', 'agent', 'afr']
+
+      - name: sent_at
+        description: "Timestamp when the message was sent."
+        data_tests:
+          - not_null
+
+      - name: message_text
+        description: "Text content of the message."
+
+      - name: ai_assisted
+        description: "Whether AI assisted with the message."
+
+  - name: stg_leads
+    description: "Cleaned lead records, with one row per captured lead."
+    columns:
+      - name: lead_id
+        description: "Unique identifier for each lead."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: chat_id
+        description: "Chat through which the lead was captured."
+        data_tests:
+          - not_null
+
+      - name: client_id
+        description: "Client associated with the lead."
+        data_tests:
+          - not_null
+
+      - name: captured_at
+        description: "Timestamp when the lead was captured."
+        data_tests:
+          - not_null
+
+      - name: lead_status
+        description: "Current status of the lead."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['new', 'qualified', 'converted']
+
+      - name: lead_value
+        description: "Estimated monetary value of the lead."

@@ -1,0 +1,112 @@
+version: 2
+
+models:
+  - name: dim_clients
+    description: >
+      Client dimension containing descriptive information
+      about each client. One row per client.
+
+    columns:
+      - name: client_id
+        description: "Unique identifier for each client."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_name
+        description: "Name of the client."
+        data_tests:
+          - not_null
+
+      - name: industry
+        description: "Industry in which the client operates."
+
+      - name: created_at
+        description: "Date the client record was created."
+
+      - name: is_active
+        description: "Whether the client is currently active."
+
+
+  - name: fct_chats
+    description: >
+      Chat fact table containing chat activity,
+      message metrics and lead metrics. One row per chat.
+
+    columns:
+      - name: chat_id
+        description: "Unique identifier for each chat."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_id
+        description: "Client associated with the chat."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_clients')
+                field: client_id
+
+      - name: chat_date
+        description: "Calendar date on which the chat started."
+
+      - name: chat_duration_seconds
+        description: "Duration of the chat in seconds."
+
+      - name: message_count
+        description: "Total number of messages in the chat."
+
+      - name: lead_count
+        description: "Total number of leads captured through the chat."
+
+      - name: total_lead_value
+        description: "Combined estimated value of leads from the chat."
+
+
+  - name: fct_leads
+    description: >
+      Lead fact table containing lead details and
+      associated chat and client information. One row per lead.
+
+    columns:
+      - name: lead_id
+        description: "Unique identifier for each lead."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: chat_id
+        description: "Chat through which the lead was captured."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_chats')
+                field: chat_id
+
+      - name: client_id
+        description: "Client associated with the lead."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_clients')
+                field: client_id
+
+      - name: lead_date
+        description: "Date on which the lead was captured."
+
+      - name: lead_status
+        description: "Current status of the lead."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['new', 'qualified', 'converted']
+
+      - name: lead_value
+        description: "Estimated monetary value of the lead."
+
+      - name: channel
+        description: "Channel through which the associated chat started."

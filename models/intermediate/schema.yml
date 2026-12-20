@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: int_chat_message_metrics
+    description: >
+      Aggregated message metrics at chat level.
+      One row per chat with at least one message.
+    columns:
+      - name: chat_id
+        description: "Chat identifier."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_chats')
+                field: chat_id
+
+      - name: message_count
+        description: "Total messages in the chat."
+
+      - name: visitor_message_count
+        description: "Number of visitor messages."
+
+      - name: agent_message_count
+        description: "Number of agent messages."
+
+      - name: afr_message_count
+        description: "Number of AFR messages."
+
+      - name: first_message_at
+        description: "Timestamp of the first message."
+
+      - name: last_message_at
+        description: "Timestamp of the last message."
+
+  - name: int_chat_lead_metrics
+    description: >
+      Aggregated lead metrics at chat level.
+      One row per chat with at least one lead.
+    columns:
+      - name: chat_id
+        description: "Chat identifier."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_chats')
+                field: chat_id
+
+      - name: lead_count
+        description: "Total leads captured through the chat."
+
+      - name: new_lead_count
+        description: "Number of new leads."
+
+      - name: qualified_lead_count
+        description: "Number of qualified leads."
+
+      - name: converted_lead_count
+        description: "Number of converted leads."
+
+      - name: total_lead_value
+        description: "Combined estimated value of the leads."
+
+  - name: int_chat_enriched
+    description: >
+      Enriched chat-level dataset combining chat details,
+      message metrics and lead metrics. One row per chat.
+    columns:
+      - name: chat_id
+        description: "Unique chat identifier."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_id
+        description: "Client associated with the chat."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_clients')
+                field: client_id
+
+      - name: message_count
+        description: "Total number of messages."
+
+      - name: visitor_message_count
+        description: "Number of visitor messages."
+
+      - name: agent_message_count
+        description: "Number of agent messages."
+
+      - name: afr_message_count
+        description: "Number of AFR messages."
+
+      - name: lead_count
+        description: "Total number of leads."
+
+      - name: new_lead_count
+        description: "Number of new leads."
+
+      - name: qualified_lead_count
+        description: "Number of qualified leads."
+
+      - name: converted_lead_count
+        description: "Number of converted leads."
+
+      - name: total_lead_value
+        description: "Combined estimated lead value."
+
+  - name: int_lead_enriched
+    description: >
+      Enriched lead-level dataset combining lead details
+      with associated chat and client information.
+      One row per lead.
+    columns:
+      - name: lead_id
+        description: "Unique lead identifier."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: chat_id
+        description: "Chat through which the lead was captured."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_chats')
+                field: chat_id
+
+      - name: client_id
+        description: "Client associated with the lead."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_clients')
+                field: client_id
+
+      - name: lead_status
+        description: "Current status of the lead."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['new', 'qualified', 'converted']
+
+      - name: lead_value
+        description: "Estimated monetary value of the lead."
+
+      - name: client_name
+        description: "Name of the associated client."
+
+      - name: industry
+        description: "Industry of the associated client."
+
+      - name: channel
+        description: "Channel through which the chat started."
